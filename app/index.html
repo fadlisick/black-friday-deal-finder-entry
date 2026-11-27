@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Radar — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="A Black Friday deal finder with real prices checked on 27 Nov 2026 at named stores. Search and filter by category, store and discount.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">Black Friday &middot; 27 Nov 2026 &middot; prices checked today</p>
+    <h1>Friday Radar</h1>
+    <p class="tagline">Real Black Friday deals, checked today at named stores. No invented prices, no stale sales — every card says when its price was read and where.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar" aria-label="Find a deal">
+    <input id="search" type="search" placeholder="Search a product, brand or store…" autocomplete="off" aria-label="Search deals">
+    <label class="sort-label">Sort
+      <select id="sort" aria-label="Sort deals">
+        <option value="discount">Biggest discount first</option>
+        <option value="saving">Biggest saving ($) first</option>
+        <option value="price-asc">Lowest price first</option>
+        <option value="price-desc">Highest price first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <label class="sort-label">Store
+      <select id="store" aria-label="Filter by store">
+        <option value="">All stores</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="bands" aria-label="Filter by discount">
+    <span class="bands-label">Discount:</span>
+    <button type="button" class="chip" data-band="0">All deals</button>
+    <button type="button" class="chip" data-band="25">25%+ off</button>
+    <button type="button" class="chip" data-band="40">40%+ off</button>
+    <button type="button" class="chip" data-band="50">50%+ off</button>
+    <button type="button" class="chip" data-band="60">60%+ off</button>
+  </section>
+
+  <section class="cats" id="cats" aria-label="Filter by category"></section>
+
+  <p class="count" id="count"></p>
+  <div id="app"></div>
+
+  <section class="how">
+    <h2>How this finder works</h2>
+    <ol>
+      <li>Each deal was found on Black Friday, 27 Nov 2026, in a deals source that names the store, or on the store's own Black Friday page.</li>
+      <li>Every card shows the sale price, the usual price, the discount, the store link, the check time and the source.</li>
+      <li>The verdict is honest: it only judges the size of the cut. We never claim a price history we did not check.</li>
+      <li>Prices move all day on Black Friday. Confirm the price at checkout before you buy.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Friday Radar is an independent deal finder. Store names are trademarks of their owners; prices are as shown by the sources named on each card. All prices checked 27 Nov 2026, 14:05 WIB.</p>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
