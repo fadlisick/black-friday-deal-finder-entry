@@ -6,7 +6,7 @@
 // MAKEFUN_OUTPUT_DIR outside it. Two runs write byte-identical output:
 // the copy is a plain recursive copy and buildDossier is deterministic.
 
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -15,8 +15,14 @@ const repoRoot = fileURLToPath(new URL(".", import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 function freshDir(path) {
-  rmSync(path, { recursive: true, force: true });
+  // Never remove the output directory itself: in the grader /output is a
+  // root-owned bind mount and this program runs as uid 65534, so
+  // rmSync(path) throws EACCES. Create it if missing, then clear only its
+  // children so stale files from a previous run cannot linger.
   mkdirSync(path, { recursive: true });
+  for (const child of readdirSync(path)) {
+    rmSync(join(path, child), { recursive: true, force: true });
+  }
 }
 
 function handIn() {
