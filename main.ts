@@ -6,7 +6,7 @@
 // MAKEFUN_OUTPUT_DIR outside it. Two runs write byte-identical output:
 // the copy is a plain recursive copy and buildDossier is deterministic.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -34,6 +34,32 @@ function handIn() {
     app_max_bytes: 16777216,
   });
   writeFileSync(join(outputDir, "dossier.json"), dossier);
+  verifyOutput(outputDir);
+}
+
+// Fail loudly instead of handing in a broken entry: a missing app
+// entrypoint or an empty/corrupt dossier used to pass silently.
+function verifyOutput(outputDir) {
+  if (!existsSync(join(outputDir, "app", "index.html"))) {
+    throw new Error(`output is missing app/index.html in ${outputDir}; check that app/ beside main.ts contains index.html`);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(join(outputDir, "dossier.json"), "utf8"));
+  } catch (error) {
+    throw new Error(`dossier.json in ${outputDir} is not valid JSON: ${error.message}`);
+  }
+  for (const key of ["schema", "text", "images", "cover"]) {
+    if (!(key in parsed)) {
+      throw new Error(`dossier.json in ${outputDir} is missing required key "${key}"; rebuild from a clean checkout`);
+    }
+  }
+  if (typeof parsed.text !== "string" || parsed.text.length === 0) {
+    throw new Error(`dossier.json in ${outputDir} has empty text; the app copy or dossier build produced nothing usable`);
+  }
+  if (!Array.isArray(parsed.images) || parsed.images.length === 0) {
+    throw new Error(`dossier.json in ${outputDir} lists no screenshots; check screenshots/ beside main.ts`);
+  }
 }
 
 handIn();
